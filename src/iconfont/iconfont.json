@@ -1,0 +1,72 @@
+{
+  "id": "5227866",
+  "name": "demoywz",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "77156",
+      "name": "微信",
+      "font_class": "weixin",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "809669",
+      "name": "home",
+      "font_class": "home",
+      "unicode": "e672",
+      "unicode_decimal": 58994
+    },
+    {
+      "icon_id": "809698",
+      "name": "user",
+      "font_class": "user",
+      "unicode": "e68f",
+      "unicode_decimal": 59023
+    },
+    {
+      "icon_id": "1589444",
+      "name": "welcome",
+      "font_class": "welcome",
+      "unicode": "e62f",
+      "unicode_decimal": 58927
+    },
+    {
+      "icon_id": "4552970",
+      "name": "邮箱",
+      "font_class": "youxiang",
+      "unicode": "e908",
+      "unicode_decimal": 59656
+    },
+    {
+      "icon_id": "8288828",
+      "name": "电话",
+      "font_class": "dianhua",
+      "unicode": "e842",
+      "unicode_decimal": 59458
+    },
+    {
+      "icon_id": "10305802",
+      "name": "Host_country",
+      "font_class": "Host_country",
+      "unicode": "e753",
+      "unicode_decimal": 59219
+    },
+    {
+      "icon_id": "13800984",
+      "name": "welcome",
+      "font_class": "welcome1",
+      "unicode": "e606",
+      "unicode_decimal": 58886
+    },
+    {
+      "icon_id": "38402389",
+      "name": "关闭",
+      "font_class": "guanbi",
+      "unicode": "10186",
+      "unicode_decimal": 65926
+    }
+  ]
+}
