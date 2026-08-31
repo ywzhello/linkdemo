@@ -4,7 +4,7 @@ import homecomponents from '@/components/homecomponents.vue';
 </script>
 <template>
 <div>
-    <div > <navcomponents/></div>
+    <div> <navcomponents/></div>
     <div class="content-wrapper"><homecomponents/></div>
 </div>
 </template>

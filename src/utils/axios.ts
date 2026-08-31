@@ -29,6 +29,7 @@ instance.interceptors.request.use(
 
 // 响应拦截器
 instance.interceptors.response.use(
+  // 成功拦截器  处理请求成功抵达服务器但服务器返回了错误码
   (response) => {
     const res = response.data
     // 如果返回err不是0，说明请求错误
@@ -51,6 +52,7 @@ instance.interceptors.response.use(
     return res
 
   },
+  // 错误拦截器处理请求压根没成功：网络超时 服务器崩溃
   (error) => {
     // 处理 401 402
     if (error.response?.status === 401 || error.response?.status === 402) {

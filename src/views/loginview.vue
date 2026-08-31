@@ -33,6 +33,7 @@ const handleLogin = async () => {
       const { at, rt, user } = result.data
       localStorage.setItem('accessToken', at)
       localStorage.setItem('refreshToken', rt)
+      // user用户信息是object
       localStorage.setItem('userInfo', JSON.stringify(user))
 
       // 跳转
