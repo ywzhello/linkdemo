@@ -23,7 +23,7 @@ const startReconnect = () => {
 }
 
 
-// axios请求用来拼接wss地址的ip和port
+// axios请求用来拼接wss地址的domain和port
 export const getwss = async () => {
   try {
     const res = await axios.get('https://cn-dispa.coolkit.cn/dispatch/app')
@@ -31,7 +31,7 @@ export const getwss = async () => {
     // 直接把domain, port 解构出来用
     const { domain, port } = res.data;
     // console.log(domain, port)
-    // 调用ws函数同时把retun出来的onchange点击事件函数赋值给changeFn
+    // 调用ws函数
     usewebs(domain, port)
 
   } catch (error) {
