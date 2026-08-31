@@ -5,6 +5,7 @@ import { login } from '@/api/login';
 import {regionMapCN }from '../utils/country'
 
 const router = useRouter()
+
 // 接收模板v-model传来的手机号和密码
 const phoneNumber = ref<string>('')
 const password = ref<string>('')
@@ -17,6 +18,7 @@ const countryCode =  ref<string>('')
 const handleLogin = async () => {
 
   try {
+    // 请求体
     const body = {
       countryCode: countryCode.value,      
       phoneNumber:countryCode.value + phoneNumber.value,
@@ -25,7 +27,7 @@ const handleLogin = async () => {
     // 调用封装好的登录函数，发送登录post请求把结果保存到result
     const result = await login(body)
   // console.log('完整响应', result)
-
+    // 没有错误，登录成功
     if (result.error === 0) {
       //保存token到 localStorage，给后续所有请求使用
       const { at, rt, user } = result.data
@@ -35,12 +37,34 @@ const handleLogin = async () => {
 
       // 跳转
       router.push('/neirong')
-    }else {
-      alert('登录失败: ' + (result.msg || '未知错误'))
-      console.error('错误详情:', result) 
-    }
+    } else {
+  switch (result.error) {
+    case 10001:
+      alert('密码错误')
+      break
+    case 10003:
+      alert('用户不存在')
+      break
+    case 10004:
+      alert(
+        `账号不属于当前区域，账号区域：${result.data?.region}`,
+      )
+      break
+    case 400:
+      alert('登录参数错误，请检查手机号、区号和密码')
+      break
+    case 407:
+      alert('当前 AppId 没有登录权限')
+      break
+    default:
+      alert(
+        result.msg ||
+        `登录失败，错误码：${result.error}`,
+      )
+  }
+}
   } catch (error) {
-    console.error('登录请求异常', error)
+    console.error('登录异常', error)
      alert('登录出错') 
   }
 }

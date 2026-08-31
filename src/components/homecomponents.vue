@@ -1,46 +1,18 @@
 <script setup lang="ts">
 import { ref,onMounted } from 'vue';
-import api from '@/utils/axios'
+import { storeToRefs } from 'pinia';
 import tanchuang from './tanchuang.vue';
+import {useThinglistStore} from '../stores/thinglist.ts'
+import {  type ThingItem } from '@/api/homethinglist'
+import { getwss } from '@/api/ws.ts';
 
-// 接口,限制thinglist
-interface ThingItem {
-  name: string
-  logo:string
-  id:string
-  start:string
-  switches:Array<{ switch: string; outlet: number }> 
-   itemType: number
-   online:boolean
-   staMac:string
-   brandName:string
-   ui:string
-}
-// 定义一个数组存网络请求拿到的数据
-const thinglist = ref<ThingItem[]>([])
-// 发get请求
-const fetchthings = async()=>{
-    // 请求接口把返回的对象存入 res
-    const res = await api.get('/v2/device/thing',{num:20} as any)
-    console.log(res)
-    // 把返回的数据存入thinglist
-    thinglist.value = (res.data.thingList).map((item:any)=>({
-        name:item.itemData.name,
-        logo:item.itemData.brandLogo,
-        id:item.itemData.deviceid,
-        itemType: item.itemType,
-        switches: item.itemData.params.switches??[],
-        online:item.itemData.online,
-        staMac:item.itemData.extra.staMac,
-        ui:item.itemData.extra.ui,
-        brandName:item.itemData.brandName,
-    }))
-    // console.log(thinglist)
-}
-// 执行网络请求函数
-onMounted(async()=>{
-    await fetchthings()
-    // await fetchthinglist()
+
+const thinglistStore = useThinglistStore()
+const { thinglist } = storeToRefs(thinglistStore)
+
+onMounted(() => {
+  thinglistStore.loadThingList()
+  getwss()
 })
 
 // isshow控制弹窗的v-if
@@ -68,7 +40,7 @@ const cltc = ()=>{
  
     </div>
 <div class="Unassign" v-if = 'thinglist.length > 0'>
-    <div class="Unassign-thing" v-for="(item,index) in thinglist" :key="index" @click="ctrltc(item)">
+    <div class="Unassign-thing" v-for="(item,index) in thinglist" :key="item.id" @click="ctrltc(item)">
         <img  :src=item.logo alt="" class="Unassign-thing-img">
         <div class="Unassign-thing-name">
             <div >{{ item.name }}</div>    
