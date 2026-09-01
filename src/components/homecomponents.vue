@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref,onMounted } from 'vue';
 import { storeToRefs } from 'pinia';
-import tanchuang from './tanchuang.vue';
+import popup from './Popup.vue';
 import {useThinglistStore} from '../stores/thinglist.ts'
 import {  type ThingItem } from '@/api/homethinglist'
 import { getwss } from '@/api/ws.ts';
@@ -61,7 +61,7 @@ const cltc = ()=>{
 
 </div>
 <!-- 把isshow和list传给弹窗，emit自定义事件当儿子那边触发点击事件，父亲这边触发 closetc 事件执行cltc函数-->
-<tanchuang :isshow=isshow :list=list @closetc = 'cltc' />
+<popup :isshow=isshow :list=list @closetc = 'cltc' />
 
 <div class="livingroom">
     <h2>

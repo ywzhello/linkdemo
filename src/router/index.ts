@@ -1,14 +1,14 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
-import neirong from '@/views/neirong.vue'
+import Content from '../views/Content.vue'
 import loginview from '@/views/loginview.vue'
 // 路由配置
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
-      path:'/neirong',
-      component:neirong
+      path:'/Content',
+      component:Content
     },
     {
       path:'/',
@@ -22,8 +22,8 @@ router.beforeEach((to, from, next) => {
   // 拿token
   const token = localStorage.getItem('accessToken')
 
-  //如果要去的页面是 /neirong
-  if (to.path === '/neirong') {
+  //如果要去的页面是 /Content
+  if (to.path === '/Content') {
     // 如果有token
     if (token) {
       // 进入
